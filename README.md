@@ -514,6 +514,57 @@ Once started, the embedded Tomcat server listens on **`http://localhost:8080`** 
 
 ---
 
+## How to Start the Application
+
+Follow these step-by-step instructions to get **Employee Payroll Service** running locally:
+
+### Step 1: Clone & Switch to the Code Branch (`develop`)
+```bash
+git clone https://github.com/ashishsrivastava1712/EmployeePayrollService.git
+cd EmployeePayrollService
+git checkout develop
+```
+
+### Step 2: Start MySQL & Create the Database
+Ensure MySQL 8+ is running on `localhost:3306`, then create the database:
+```sql
+CREATE DATABASE IF NOT EXISTS employeepayroll_service;
+```
+Update `src/main/resources/application.properties` if your MySQL username or password differs from `root`.
+
+### Step 3: Start the Spring Boot Server
+**Option A — Using Maven Wrapper (Recommended):**
+```bash
+# Windows (PowerShell / Command Prompt)
+.\mvnw.cmd spring-boot:run
+
+# macOS / Linux
+./mvnw spring-boot:run
+```
+
+**Option B — Build & Run Executable JAR:**
+```bash
+# Windows
+.\mvnw.cmd clean package -DskipTests
+java -jar target\EmployeePayrollApp-0.0.1-SNAPSHOT.jar
+
+# macOS / Linux
+./mvnw clean package -DskipTests
+java -jar target/EmployeePayrollApp-0.0.1-SNAPSHOT.jar
+```
+
+**Option C — From IntelliJ IDEA / Eclipse:**
+Open `src/main/java/com/bridgelabz/employeepayrollapp/EmployeePayrollAppApplication.java` and run the `main()` method.
+
+### Step 4: Verify the Application is Running
+The server starts on **`http://localhost:8080`**. Verify with `curl` or Postman:
+```bash
+curl http://localhost:8080/employeepayrollservice/
+# Expected response: []
+```
+
+---
+
 ## 12. Testing Instructions
 
 ### 1. Full Test Suite Run (All 46 Tests — Requires Running MySQL)
