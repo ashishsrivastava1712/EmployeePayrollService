@@ -514,6 +514,74 @@ Once started, the embedded Tomcat server listens on **`http://localhost:8080`** 
 
 ---
 
+## How to Clone, Set Up & Run (For Other Users)
+
+Anyone cloning this repository onto a new machine (reviewers, teammates, or contributors) can get up and running in a few minutes:
+
+### 1. Check Prerequisites
+- **Git** (`git --version`)
+- **JDK 21 LTS** (`java -version`)
+- **MySQL 8.0+** running on `localhost:3306` (`mysql --version`)
+- *(Maven is bundled via `./mvnw` / `.\mvnw.cmd` — no separate Maven install required.)*
+
+### 2. Clone the Repository
+```bash
+# Option A: HTTPS (recommended for quick cloning)
+git clone https://github.com/ashishsrivastava1712/EmployeePayrollService.git
+cd EmployeePayrollService
+
+# Option B: SSH (if you have GitHub SSH keys configured)
+git clone git@github.com:ashishsrivastava1712/EmployeePayrollService.git
+cd EmployeePayrollService
+```
+*(If you plan to submit changes via Pull Request, click **Fork** on GitHub first and clone your forked repository URL instead.)*
+
+### 3. Switch to the Code Branch (`develop`)
+> **Important:** The default `main` branch contains only the project documentation (`README.md`). All application source code and automated tests live on the **`develop`** branch.
+
+```bash
+git fetch --all
+git checkout develop
+```
+
+### 4. Configure Your Local Machine
+1. Create the local MySQL schema on your machine:
+   ```sql
+   CREATE DATABASE IF NOT EXISTS employeepayroll_service;
+   ```
+2. Open `src/main/resources/application.properties` and set **your own** local MySQL username and password:
+   ```properties
+   spring.datasource.url=jdbc:mysql://localhost:3306/employeepayroll_service
+   spring.datasource.username=<YOUR_MYSQL_USERNAME>
+   spring.datasource.password=<YOUR_MYSQL_PASSWORD>
+   ```
+   *(Do not commit your personal database password back to Git.)*
+
+### 5. Run Tests & Start the Application
+```bash
+# 1. Verify offline unit tests (no MySQL required)
+# Windows PowerShell
+.\mvnw.cmd test "-Dtest=!EmployeePayrollAppApplicationTests"
+# macOS / Linux
+./mvnw test -Dtest='!EmployeePayrollAppApplicationTests'
+
+# 2. Start the Spring Boot server on http://localhost:8080
+# Windows
+.\mvnw.cmd spring-boot:run
+# macOS / Linux
+./mvnw spring-boot:run
+```
+**IDE Setup (IntelliJ IDEA / Eclipse / VS Code):** Import as a Maven project (`pom.xml`), select JDK 21, and run `com.bridgelabz.employeepayrollapp.EmployeePayrollAppApplication`.
+
+**Verify:** Open or curl `http://localhost:8080/employeepayrollservice/` → returns `[]`.
+
+### 6. Common First-Time Setup Tips
+- **Don't see `src/` after cloning?** Run `git checkout develop` — you are still on the documentation-only `main` branch.
+- **Port conflict (`8080` or `5173` already in use)?** Stop the process occupying the port or override the port locally before starting.
+- **Permission error on `./mvnw` (macOS/Linux)?** Run `chmod +x mvnw` once before executing `./mvnw`.
+
+---
+
 ## How to Start the Application
 
 Follow these step-by-step instructions to get **Employee Payroll Service** running locally:
